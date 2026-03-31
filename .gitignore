@@ -1,0 +1,13 @@
+node_modules/
+.next/
+.env
+.env.*
+!.env.local.example
+*.log
+*.pem
+*.key
+*.pub
+*:Zone.Identifier
+takano92
+server
+client

@@ -1,0 +1,264 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #fafaf8;
+  --fg: #1a1a18;
+  --muted: #6b6b65;
+  --accent: #E91E78;
+  --accent2: #ff4d94;
+  --card: #fff;
+  --border: #e8e6e0;
+  --section-bg: #f3f2ee;
+  --font-noto: "Noto Sans JP", sans-serif;
+  --font-outfit: "Outfit", sans-serif;
+}
+
+body {
+  font-family: var(--font-noto);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-noto);
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+/* ===== Fade-in animation ===== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== Hero glow pulse ===== */
+@keyframes pulse {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.15);
+    opacity: 1;
+  }
+}
+
+.hero-glow {
+  animation: pulse 6s ease-in-out infinite;
+}
+
+/* ===== Nav contact button ===== */
+.nav-contact {
+  background: var(--fg);
+  color: #fff;
+  padding: 10px 24px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.25s;
+  letter-spacing: 0.02em;
+}
+
+.nav-contact:hover {
+  background: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* ===== Nav links ===== */
+.nav-link {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition: color 0.25s;
+}
+
+.nav-link:hover {
+  color: var(--fg);
+}
+
+/* ===== CTA buttons ===== */
+.cta-primary {
+  padding: 16px 36px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  background: var(--accent);
+  color: #fff;
+  transition: all 0.3s;
+  letter-spacing: 0.02em;
+  display: inline-block;
+}
+
+.cta-primary:hover {
+  background: var(--accent2);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(233, 30, 120, 0.3);
+}
+
+.cta-secondary {
+  padding: 16px 36px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transition: all 0.3s;
+  letter-spacing: 0.02em;
+  display: inline-block;
+}
+
+.cta-secondary:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* ===== Mission cards ===== */
+.mission-card {
+  padding: 44px 36px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.4s;
+}
+
+.mission-card:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.12);
+  transform: translateY(-4px);
+}
+
+/* ===== Service items ===== */
+.service-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  overflow: hidden;
+  transition: all 0.4s;
+}
+
+.service-item:hover {
+  border-color: var(--accent);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.06);
+}
+
+/* ===== Service link ===== */
+.service-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fg);
+  text-decoration: none;
+  transition: all 0.25s;
+  width: fit-content;
+}
+
+.service-link:hover {
+  color: var(--accent);
+  gap: 12px;
+}
+
+/* ===== Company links ===== */
+.company-link {
+  color: var(--accent);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.company-link:hover {
+  opacity: 0.7;
+}
+
+/* ===== Contact button ===== */
+.contact-btn {
+  display: inline-block;
+  background: var(--fg);
+  color: #fff;
+  padding: 16px 48px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.3s;
+  letter-spacing: 0.02em;
+}
+
+.contact-btn:hover {
+  background: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(233, 30, 120, 0.2);
+}
+
+/* ===== Footer links ===== */
+.footer-link {
+  color: rgba(255, 255, 255, 0.35) !important;
+}
+
+.footer-link:hover {
+  color: #fff !important;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+
+  .mission-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .company-row-grid {
+    grid-template-columns: 130px 1fr !important;
+  }
+
+  .section-pad {
+    padding-top: 80px !important;
+    padding-bottom: 80px !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+
+  .hero-section {
+    padding: 100px 24px 60px !important;
+  }
+
+  .hero-stats {
+    gap: 32px !important;
+  }
+
+  .footer-inner {
+    flex-direction: column !important;
+  }
+
+  .contact-box {
+    padding: 40px 24px !important;
+  }
+}
